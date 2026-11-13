@@ -19,9 +19,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default function ProjectDetailsPage({
-  params,
-}: ProjectPageProps) {
+export default function ProjectDetailsPage({ params }: ProjectPageProps) {
   return (
     <Suspense fallback={<ProjectDetailsLoading />}>
       <ProjectDetailsContent params={params} />
@@ -45,9 +43,7 @@ function ProjectDetailsLoading() {
 }
 
 // INNER COMPONENT
-async function ProjectDetailsContent({
-  params,
-}: ProjectPageProps) {
+async function ProjectDetailsContent({ params }: ProjectPageProps) {
   const { id } = await params;
 
   const project = projects.find((item) => item.id === id);
@@ -58,46 +54,53 @@ async function ProjectDetailsContent({
 
   return (
     <main className="min-h-screen text-white">
-    {/* NAVBAR */}
-    <ProjectDetailNavbar />
+      {/* NAVBAR */}
+      <ProjectDetailNavbar />
 
-    {/* PROJECT CONTENT */}
-    <div className="mx-auto max-w-[1600px] px-5 pb-12 pt-32 md:px-10 lg:px-16">
-      
-      {/* BACK TO HOME */}
-      <Link
-        href="/#projects"
-        className="mb-10 inline-flex items-center gap-3 pl-15 py-3 font-inter font-[500] text-sm text-[#F8FAFC] transition-all duration-300 hover:text-[#4196CE]"
-      >
-        <ArrowLeft size={18} />
-        Back to Home
-      </Link>
+      {/* PROJECT CONTENT */}
+      <div className="mx-auto max-w-[1600px] px-5 pb-12 pt-32 md:px-10 lg:px-16">
+        {/* BACK TO HOME */}
+        <Link
+          href="/#projects"
+          className="
+            mb-8 inline-flex items-center gap-3
+            py-3
+            font-inter text-sm font-[500]
+            text-[#F8FAFC]
+            transition-all duration-300
+            hover:text-[#4196CE]
+            md:mb-10 md:pl-15
+          "
+        >
+          <ArrowLeft size={18} />
+          Back to Home
+        </Link>
 
-      {/* HERO IMAGE CAROUSEL */}
-      <ProjectDetailCarousel
-        title={project.title}
-        description={project.description}
-        period={project.period}
-        github={project.github}
-        images={project.images}
-        imageTitle={project.imageTitle}
-        imageDesc={project.imageDesc}
-        liveUrl={project.liveUrl}
-        documentationUrl={project.documentationUrl}
+        {/* HERO IMAGE CAROUSEL */}
+        <ProjectDetailCarousel
+          title={project.title}
+          description={project.description}
+          period={project.period}
+          github={project.github}
+          images={project.images}
+          imageTitle={project.imageTitle}
+          imageDesc={project.imageDesc}
+          liveUrl={project.liveUrl}
+          documentationUrl={project.documentationUrl}
+        />
+      </div>
+
+      {/* PROJECT DETAILS */}
+      <ProjectDetailContent
+        summary={project.summary}
+        scopeOfWork={project.scopeOfWork}
+        toolsAndMethods={project.toolsAndMethods}
+        futureImprovement={project.futureImprovement}
       />
-    </div>
 
-    {/* PROJECT DETAILS */}
-    <ProjectDetailContent
-      summary={project.summary}
-      scopeOfWork={project.scopeOfWork}
-      toolsAndMethods={project.toolsAndMethods}
-      futureImprovement={project.futureImprovement}
-    />
+      <OtherProject currentProjectId={project.id} />
 
-    <OtherProject currentProjectId={project.id} />
-
-    <Footer />
-  </main>
+      <Footer />
+    </main>
   );
 }

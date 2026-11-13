@@ -11,8 +11,8 @@ const technologies = [
 
 export default function TechStackCard() {
   return (
-    <div className="rounded-[26px] border border-[#4196CE]/30 bg-[#0C2D5A]/80 px-5 py-5 shadow-[0_15px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-7">
-      <div className="mb-5 flex items-center gap-3">
+    <div className="rounded-[26px] border border-[#4196CE]/30 bg-[#0C2D5A]/80 px-5 py-5 shadow-[0_15px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:px-6">
+      <div className="mb-5 flex items-center gap-3 max-w">
         <span className="h-2 w-2 rounded-full bg-[#4196CE] shadow-[0_0_12px_#4196CE]" />
 
         <p className="text-[10px] uppercase tracking-[0.2em] text-[#C6CDD5] font-inter font-[500]">
@@ -20,7 +20,7 @@ export default function TechStackCard() {
         </p>
       </div>
 
-      <div className="grid grid-cols-3 lg:flex lg:flex-wrap gap-3 justify-items-center">
+      <div className="grid grid-cols-3 lg:flex lg:flex-wrap gap-3 justify-items-center lg:justify-center">
         {technologies.map((tech) => (
           <div
             key={tech.name}

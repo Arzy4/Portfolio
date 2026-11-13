@@ -146,7 +146,7 @@ export default function OtherProjectCarousel({
       {/* Carousel track */}
       <div className={layout === "carousel"
           ? "project-carousel-track"
-          : "grid grid-cols-1 justify-items-center md:grid-cols-2"
+          : "grid grid-cols-1 justify-items-center md:grid-cols-2 gap-4 xl:gap-0"
       }
       >
 

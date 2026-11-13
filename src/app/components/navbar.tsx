@@ -47,7 +47,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden absolute left-1/2 -translate-x-1/2 gap-9 lg:flex font-inter font-[500]">
+        <div className="hidden absolute left-1/2 -translate-x-1/2 gap-9 md:flex font-inter font-[500]">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -62,7 +62,7 @@ export default function Navbar() {
         {/* Contact button */}
         <Link
           href="/#contact"
-          className="hidden items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm text-white transition-colors hover:border-[#4196CE] hover:text-[#4196CE] lg:flex font-inter font-[700]"
+          className="hidden items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm text-white transition-colors hover:border-[#4196CE] hover:text-[#4196CE] md:flex font-inter font-[700]"
         >
           Let's Connect
           <ArrowUpRight size={16} />
@@ -75,7 +75,7 @@ export default function Navbar() {
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsOpen(!isOpen)}
-          className="text-white lg:hidden"
+          className="text-white md:hidden"
         >
           {isOpen ? <X size={26} /> : <Menu size={26} />}
         </button>

@@ -35,7 +35,7 @@ export default function MyProcess() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#4196CE] shadow-[0_0_15px_#4196CE]" />
 
           <p className="text-xs uppercase tracking-[0.3em] text-[#4196CE] font-inter font-[500]">
-            02 / My Process
+            02 / From Concept to Code
           </p>
         </div>
 
